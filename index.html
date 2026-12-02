@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#151312" />
+    <meta name="description" content="SwissKnife is a wireless security toolkit with a dedicated Cardputer Zero interface for authorized research and testing." />
+    <meta property="og:title" content="SwissKnife — Wireless toolkit for Cardputer Zero" />
+    <meta property="og:description" content="One Python engine. A purpose-built 320 × 170 interface. Recon, network tools, captive portals and wardriving in your pocket." />
+    <meta property="og:type" content="website" />
+    <title>SwissKnife — LAB5</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script type="module" src="./src/main.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header" data-header>
+      <a class="brand" href="#top" aria-label="SwissKnife home">
+        <span class="brand-mark" aria-hidden="true">✣</span>
+        <span>SWISS<span>KNIFE</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="sr-only">Open navigation</span><i></i><i></i>
+      </button>
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation" data-nav>
+        <a href="#features">Features</a>
+        <a href="#interface">Interface</a>
+        <a href="#about">Platform</a>
+        <a href="#install">Install</a>
+        <a class="nav-cta" href="https://github.com/C5Lab/SwissKnife-Pages/releases/latest/download/swissknife-cardputer_arm64.deb">Download <span>↓</span></a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="hero-noise" aria-hidden="true"></div>
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span></span> LAB5 Nerds</p>
+          <h1>SwissKnife<br /><em>wireless toolkit.</em></h1>
+          <p class="hero-lead">a Python based - wireless security toolkit for recon, attack workflows, captive portals, and wardriving in one place ⚡</p>
+          <p class="capability-line">RECON <b>·</b> GLOBAL WIFI ATTACKS <b>·</b> WARDRIVE <b>·</b> && MUCH MORE</p>
+          <div class="hero-actions">
+            <a class="button primary" href="https://github.com/C5Lab/SwissKnife-Pages/releases/latest/download/swissknife-cardputer_arm64.deb">Download .deb <span>↓</span></a>
+            <a class="button secondary" href="#install">Installation <span>→</span></a>
+          </div>
+        </div>
+        <div class="hero-device reveal" data-delay="1">
+          <div class="device-orbit" aria-hidden="true"></div>
+          <img class="hero-product-image" src="./brand/cardputer-zero-swissknife.png" alt="M5Stack Cardputer Zero displaying the SwissKnife main menu" />
+          <p class="preview-note">CURRENT APP UI · 320 × 170</p>
+        </div>
+        <a class="scroll-cue" href="#interface"><span></span> SCROLL TO EXPLORE</a>
+      </section>
+
+      <section class="section about" id="about">
+        <div class="section-label reveal">ABOUT</div>
+        <div class="about-grid">
+          <div class="section-copy reveal">
+            <p class="kicker">// ONE ENGINE</p>
+            <h2>Terminal power.<br />Pocket-sized control.</h2>
+          </div>
+          <div class="about-body reveal" data-delay="1">
+            <p>SwissKnife brings the existing Python toolkit to Cardputer Zero without splitting the project in two. The terminal and graphical interfaces call the same core and module files.</p>
+            <p>The GUI stays responsive while selected tasks run in separate processes, and a restricted helper grants elevated privileges only to known, installed modules.</p>
+          </div>
+        </div>
+        <div class="architecture reveal">
+          <div class="arch-node"><span>01</span><b>Python core</b><small>swiss_knife.py</small></div>
+          <div class="arch-line"><i></i><strong>SHARED<br />ENGINE</strong><i></i></div>
+          <div class="arch-node accent"><span>02</span><b>Cardputer Zero</b><small>dedicated app</small></div>
+        </div>
+        <div class="platform-summary reveal">
+          <div><b>320 × 170</b><span>RGB565 DISPLAY</span></div>
+          <div><b>ARM64</b><span>DEBIAN PACKAGE</span></div>
+          <div><b>EVDEV</b><span>PHYSICAL KEYBOARD</span></div>
+          <div><b>USB + GPS</b><span>RADIO EXPANSION</span></div>
+        </div>
+        <p class="platform-note reveal">The interface targets the real ST7789V display, reads the physical Linux keyboard and discovers available Wi-Fi, USB and GPS hardware dynamically. Monitor-mode, AP and GPS workflows depend on compatible connected accessories.</p>
+      </section>
+
+      <section class="section feature-section" id="features">
+        <div class="section-heading reveal">
+          <div><p class="kicker">// TOOLKIT</p><h2>Made for the field.</h2></div>
+        </div>
+
+        <div class="menu-shell reveal" data-menu-shell>
+          <div class="menu-bar"><span>SWISSKNIFE / MAIN MENU</span><span><i></i> SYSTEM READY</span></div>
+          <div class="feature-grid" role="listbox" aria-label="SwissKnife feature categories" data-feature-grid>
+            <button class="feature-tile is-selected" role="option" aria-selected="true" data-title="Recon" data-detail="Scanner, live sniffer and PCAP analysis. Discover nearby networks, inspect traffic and review saved captures." data-meta="SCAN · SNIFF · PCAP"><span class="tile-icon"><img src="./menu-icons/recon.png" alt="" /></span><b>Recon</b><small>Scan & inspect</small><i>01</i></button>
+            <button class="feature-tile" role="option" aria-selected="false" data-title="Attacks" data-detail="Guided workflows for Deauth, Evil Twin, Handshaker, WiFi Poet and Dragon Drain in authorized environments." data-meta="DEAUTH · TWIN · HANDSHAKE"><span class="tile-icon"><img src="./menu-icons/attacks.png" alt="" /></span><b>Attacks</b><small>Pentester toolkit</small><i>02</i></button>
+            <button class="feature-tile" role="option" aria-selected="false" data-title="Wardrive" data-detail="Observe wireless networks, pair them with GPS data and track saved results from a compact dashboard." data-meta="WIFI · GPS · LOGS"><span class="tile-icon"><img src="./menu-icons/wardrive.png" alt="" /></span><b>Wardrive</b><small>GPS Setup</small><i>03</i></button>
+            <button class="feature-tile" role="option" aria-selected="false" data-title="JanOS app" data-detail="Open the integrated JanOS toolset: WiFi Scan & Attack, Global WiFi, Network Tools, Wardrive, Sniff & Karma, Bluetooth, SubGHz and NFC." data-meta="WIFI · NETWORK · RADIO"><span class="tile-icon"><img src="./menu-icons/janos.png" alt="" /></span><b>JanOS app</b><small>LAB5 Gear</small><i>04</i></button>
+          </div>
+          <div class="feature-detail" data-feature-detail>
+            <div><span data-detail-number>01</span><p data-detail-meta>SCAN · SNIFF · PCAP</p></div>
+            <div class="feature-detail-body">
+              <h3 data-detail-title>Recon</h3>
+              <p data-detail-copy>Scanner, live sniffer and PCAP analysis. Discover nearby networks, inspect traffic and review saved captures.</p>
+              <div class="feature-tree" data-detail-tree></div>
+            </div>
+            <button type="button" aria-label="Close feature details" data-detail-close>ESC</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section interface-section" id="interface">
+        <div class="section-heading reveal">
+          <div><p class="kicker">// INTERFACE</p><h2>See it in action.</h2></div>
+          <p>Clean 320 × 170 frames rendered by the current SwissKnife application code — the same UI shipped in the Cardputer package.</p>
+        </div>
+        <div class="gallery reveal" data-gallery>
+          <button class="gallery-arrow prev" type="button" aria-label="Previous screen" data-gallery-prev>←</button>
+          <div class="gallery-stage">
+            <article class="gallery-card is-active" data-slide>
+              <img class="app-screenshot" src="./screenshots/01-main-menu.png" alt="Current SwissKnife main menu with six tiles" />
+              <footer><span>01 / 04</span><div><b>SWISSKNIFE — MAIN MENU</b><small>CURRENT APP UI</small></div></footer>
+            </article>
+            <article class="gallery-card" data-slide>
+              <img class="app-screenshot" src="./screenshots/02-attacks.png" alt="Current SwissKnife Attacks menu with Global tab selected" />
+              <footer><span>02 / 04</span><div><b>ATTACKS — GLOBAL</b><small>CURRENT APP UI</small></div></footer>
+            </article>
+            <article class="gallery-card" data-slide>
+              <img class="app-screenshot" src="./screenshots/03-recon.png" alt="Current SwissKnife Recon scan setup screen" />
+              <footer><span>03 / 04</span><div><b>RECON — SCAN SETUP</b><small>CURRENT APP UI</small></div></footer>
+            </article>
+            <article class="gallery-card" data-slide>
+              <img class="app-screenshot" src="./screenshots/04-janos.png" alt="Current integrated JanOS menu" />
+              <footer><span>04 / 04</span><div><b>JANOS — TOOL MENU</b><small>CURRENT APP UI</small></div></footer>
+            </article>
+          </div>
+          <button class="gallery-arrow next" type="button" aria-label="Next screen" data-gallery-next>→</button>
+          <div class="gallery-dots" data-gallery-dots></div>
+        </div>
+      </section>
+
+      <section class="section install-section" id="install">
+        <div class="install-intro reveal"><p class="kicker">// DOWNLOAD</p><h2>Get it running.</h2><p>Download the latest ready-to-install ARM64 package. No source checkout or developer account is required.</p><a class="button primary download-package" href="https://github.com/C5Lab/SwissKnife-Pages/releases/latest/download/swissknife-cardputer_arm64.deb">Download latest <span>↓</span></a></div>
+        <div class="install-panel reveal" data-install>
+          <div class="install-tabs" role="tablist" aria-label="Installation target">
+            <button role="tab" aria-selected="true" data-install-tab="cardputer">Install package</button>
+            <button role="tab" aria-selected="false" data-install-tab="verify">Package details</button>
+          </div>
+          <div class="install-content is-active" role="tabpanel" data-install-panel="cardputer">
+            <div class="steps"><span>01</span><div><b>Copy the download to Cardputer Zero</b><p>Use SCP from the computer where you downloaded the package.</p></div></div>
+            <pre><code>scp swissknife-cardputer_arm64.deb user@cardputer.local:/tmp/</code><button class="copy" type="button" data-copy>Copy</button></pre>
+            <div class="steps"><span>02</span><div><b>Install on the device</b><p>The application appears in APPLaunch after installation.</p></div></div>
+            <pre><code>ssh user@cardputer.local 'sudo apt install /tmp/swissknife-cardputer_arm64.deb'</code><button class="copy" type="button" data-copy>Copy</button></pre>
+          </div>
+          <div class="install-content" role="tabpanel" hidden data-install-panel="verify">
+            <div class="steps"><span>01</span><div><b>Release package</b><p>Latest SwissKnife release · Debian ARM64 · distributed directly from GitHub Releases.</p></div></div>
+            <pre><code>swissknife-cardputer_arm64.deb</code><button class="copy" type="button" data-copy>Copy</button></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="responsible">
+        <div class="responsible-icon"><img src="./brand/responsible-use-warning.png" alt="SwissKnife mascot with a warning symbol" /></div>
+        <div><p class="kicker">// RESPONSIBLE USE</p><h2>For research. Not for harm.</h2></div>
+        <p>SwissKnife is intended for security research, education, labs and systems you own or have explicit written permission to test. You are responsible for complying with applicable law.</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <a class="brand" href="#top"><span class="brand-mark">✣</span><span>SWISS<span>KNIFE</span></span></a>
+      <p>Wireless security toolkit for authorized research.</p>
+      <div><a href="https://github.com/C5Lab/SwissKnife-Pages/releases/latest/download/swissknife-cardputer_arm64.deb">Download ↓</a><a href="#install">Install</a><a href="#top">Back to top ↑</a></div>
+      <small>PYTHON ENGINE · CARDPUTER ZERO · APPLaunch</small>
+    </footer>
+  </body>
+</html>
