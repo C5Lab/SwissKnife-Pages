@@ -131,7 +131,16 @@ document.addEventListener('keydown', event => {
 const gallery = $('[data-gallery]')
 const slides = $$('[data-slide]', gallery)
 const dots = $('[data-gallery-dots]', gallery)
+const viewport = $('[data-gallery-viewport]', gallery)
+const track = $('[data-gallery-track]', gallery)
+const previousButton = $('[data-gallery-prev]', gallery)
+const nextButton = $('[data-gallery-next]', gallery)
 let slideIndex = 0
+let currentTranslate = 0
+let dragStartX = 0
+let dragStartTranslate = 0
+let isDragging = false
+let dragMoved = false
 slides.forEach((_, index) => {
   const dot = document.createElement('button')
   dot.type = 'button'
@@ -139,18 +148,70 @@ slides.forEach((_, index) => {
   dot.addEventListener('click', () => showSlide(index))
   dots.append(dot)
 })
-function showSlide(index) {
-  slideIndex = (index + slides.length) % slides.length
-  slides.forEach((slide, i) => slide.classList.toggle('is-active', i === slideIndex))
-  $$('button', dots).forEach((dot, i) => dot.classList.toggle('is-active', i === slideIndex))
+
+function slideOffset(index) {
+  const slide = slides[index]
+  return viewport.clientWidth / 2 - slide.offsetLeft - slide.offsetWidth / 2
 }
-$('[data-gallery-prev]').addEventListener('click', () => showSlide(slideIndex - 1))
-$('[data-gallery-next]').addEventListener('click', () => showSlide(slideIndex + 1))
+
+function showSlide(index, animate = true) {
+  slideIndex = Math.max(0, Math.min(index, slides.length - 1))
+  track.classList.toggle('without-transition', !animate)
+  currentTranslate = slideOffset(slideIndex)
+  track.style.transform = `translate3d(${currentTranslate}px, 0, 0)`
+  slides.forEach((slide, i) => {
+    const active = i === slideIndex
+    slide.classList.toggle('is-active', active)
+    slide.setAttribute('aria-hidden', String(!active))
+  })
+  $$('button', dots).forEach((dot, i) => dot.classList.toggle('is-active', i === slideIndex))
+  previousButton.disabled = slideIndex === 0
+  nextButton.disabled = slideIndex === slides.length - 1
+}
+
+previousButton.addEventListener('click', () => showSlide(slideIndex - 1))
+nextButton.addEventListener('click', () => showSlide(slideIndex + 1))
 gallery.addEventListener('keydown', event => {
   if (event.key === 'ArrowLeft') showSlide(slideIndex - 1)
   if (event.key === 'ArrowRight') showSlide(slideIndex + 1)
 })
-showSlide(0)
+
+slides.forEach((slide, index) => slide.addEventListener('click', () => {
+  if (!dragMoved && index !== slideIndex) showSlide(index)
+}))
+
+viewport.addEventListener('pointerdown', event => {
+  isDragging = true
+  dragStartX = event.clientX
+  dragStartTranslate = currentTranslate
+  dragMoved = false
+  track.classList.add('is-dragging')
+  viewport.setPointerCapture(event.pointerId)
+})
+
+viewport.addEventListener('pointermove', event => {
+  if (!isDragging) return
+  if (Math.abs(event.clientX - dragStartX) > 6) dragMoved = true
+  track.style.transform = `translate3d(${dragStartTranslate + event.clientX - dragStartX}px, 0, 0)`
+})
+
+function finishDrag(event) {
+  if (!isDragging) return
+  const distance = event.clientX - dragStartX
+  isDragging = false
+  track.classList.remove('is-dragging')
+  if (Math.abs(distance) > Math.min(80, viewport.clientWidth * 0.14)) {
+    showSlide(slideIndex + (distance < 0 ? 1 : -1))
+  } else {
+    showSlide(slideIndex)
+  }
+  setTimeout(() => { dragMoved = false }, 0)
+}
+
+viewport.addEventListener('pointerup', finishDrag)
+viewport.addEventListener('pointercancel', finishDrag)
+window.addEventListener('resize', () => showSlide(slideIndex, false))
+showSlide(0, false)
 
 const install = $('[data-install]')
 const tabs = $$('[data-install-tab]', install)
