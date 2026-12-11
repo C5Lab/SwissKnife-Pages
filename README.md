@@ -11,6 +11,7 @@
   <a href="CardputerZero/README.md"><img alt="SwissKnife for Cardputer Zero — dedicated APPLaunch app" src="https://img.shields.io/badge/CARDPUTER%20ZERO-DEDICATED%20APPLAUNCH%20APP-D946EF?style=for-the-badge&amp;logo=raspberrypi&amp;logoColor=white" /></a>
 </p>
 Official website & latest releases
+https://c5lab.github.io/SwissKnife-Pages/
 
 ## Screens
 
